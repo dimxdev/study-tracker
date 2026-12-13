@@ -1,4 +1,10 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+**English** | [Bahasa Indonesia](README.id.md)
+
+# Study Tracker
+
+Study Tracker (the app calls itself "Crawl" in its interface) is a personal web tracker for recording and following what you want to learn. You save topics or tasks, move each one from To Learn to In Progress to Done, and see your progress on one dashboard.
+
+It is built for one user on one browser. There is no backend, database, or login: all data is kept in `localStorage`, and all CRUD and statistics are computed on the client.
 
 ## Screenshots
 
@@ -10,38 +16,57 @@ This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-
   <img src="docs/screenshots/study-tracker-3.webp" width="49%" alt="Study Tracker" />
 </p>
 
-## Getting Started
+## Features
 
-First, run the development server:
+- Create, edit, and delete items, each with a status: To Learn, In Progress, or Done.
+- Each item has a title, description, category, priority (low, medium, high), and any number of resource links with a short label.
+- Search, filter by status, category, and priority, and sort by newest, priority, or alphabetically.
+- Four views: Home (Beranda), Categories (Kategori), Analytics (Analitik), and History (Riwayat).
+- Custom categories (default: Frontend, Backend, Mobile, System Design, DevOps), which can be renamed or deleted. When a category is deleted, its items can be moved to another category.
+- Statistics: a summary per status, an overall progress bar, a per-category chart, and completed items per month.
+- A streak of consecutive active days and a random motivational quote.
+- A confetti animation when an item is marked done.
+- Data from an older format (a single `resourceLink` string) is migrated automatically when loaded.
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+## Tech stack
+
+- Next.js 16 (App Router), React 19, TypeScript
+- Tailwind CSS v4
+- [Motion](https://motion.dev) for animation
+- Browser `localStorage` for persistence (key `crawl-tracker-data`)
+
+The per-category chart is a lightweight CSS component, so no chart library is used.
+
+## Project structure
+
+```
+app/            # layout, global styles, and the single page
+components/     # cards, forms, modals, toolbar, charts, confetti, side navigation
+components/views/   # Home, Categories, Analytics, and History views
+hooks/          # useTracker: state, localStorage sync, and actions
+lib/            # constants, filtering, formatting, quotes, and storage helpers
+types/          # TypeScript types
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## Getting started
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+Prerequisite: Node.js and npm.
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+```bash
+git clone https://github.com/dimxdev/study-tracker.git
+cd study-tracker
+npm install
+npm run dev
+```
 
-## Learn More
+Open http://localhost:3000. Other scripts:
 
-To learn more about Next.js, take a look at the following resources:
+```bash
+npm run build   # production build
+npm run start   # run the production build
+npm run lint    # run ESLint
+```
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## Context
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
-# study-tracker
+Personal project, built to log and monitor study progress in one place.
