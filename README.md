@@ -1,5 +1,15 @@
 This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
 
+## Screenshots
+
+<p align="center">
+  <img src="docs/screenshots/study-tracker-1.webp" width="100%" alt="Study Tracker" />
+</p>
+<p align="center">
+  <img src="docs/screenshots/study-tracker-2.webp" width="49%" alt="Study Tracker" />
+  <img src="docs/screenshots/study-tracker-3.webp" width="49%" alt="Study Tracker" />
+</p>
+
 ## Getting Started
 
 First, run the development server:
